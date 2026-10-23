@@ -1,0 +1,20 @@
+#!/bin/sh
+# notex: convert a .tex file to plain text.
+# Usage: notex [file.tex] (reads stdin if no file given)
+
+set -eu
+
+if [ "$#" -gt 1 ]; then
+  echo "usage: notex [file.tex]" >&2
+  exit 2
+fi
+
+if [ "$#" -eq 1 ]; then
+  if [ ! -r "$1" ]; then
+    echo "notex: cannot read '$1'" >&2
+    exit 1
+  fi
+  pandoc -f latex -t plain --wrap=none "$1"
+else
+  pandoc -f latex -t plain --wrap=none
+fi
