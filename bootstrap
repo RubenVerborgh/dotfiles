@@ -11,7 +11,6 @@ fi
 echo "Checking if dotfiles are installed..."
 if [ ! -d "$DOTFILES_PATH" ]; then
   echo "Installing dotfiles..."
-  echo mkdir -p "$(dirname $DOTFILES_PATH)"
   GIT_TERMINAL_PROMPT=0 git clone --depth 1 $DOTFILES_REPO $DOTFILES_PATH || exit 1
 fi
 
